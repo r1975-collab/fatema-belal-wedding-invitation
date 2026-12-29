@@ -93,7 +93,7 @@ mb.hidden=false;label();
 song.play().catch(label);
 document.addEventListener('pointerdown',e=>{if(e.target!==mb&&song.paused)song.play().catch(label)},{once:true});
 $('open').onclick=()=>{mb.hidden=false;song.play().catch(label);window.scrollTo(0,0);$('cover').classList.add('gone')};
-update();tick();setInterval(tick,1000);
+update();tick();setInterval(tick,1000); document.addEventListener('touchend',e=>{if(e.target!==mb&&!song.dataset.on)song.play()});song.addEventListener('playing',()=>song.dataset.on=1);
 </script>
 </body>
 </html>
